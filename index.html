@@ -1,0 +1,196 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchedulePro - Real-Time Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">📅</div>
+                    <h1>SchedulePro</h1>
+                </div>
+                
+                <nav class="nav">
+                    <button class="nav-btn active" data-view="home">🏠 Home</button>
+                    <button class="nav-btn" data-view="calendar">📅 Calendar</button>
+                </nav>
+
+                <div class="header-info">
+                    <div class="time-display">
+                        <div class="current-time" id="currentTime">12:00:00 PM</div>
+                        <div class="current-date" id="currentDate">Monday, January 1, 2024</div>
+                    </div>
+                    <div class="notification-bell">
+                        <span class="bell-icon">🔔</span>
+                        <span class="notification-count" id="notificationCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Home View -->
+            <div class="view active" id="homeView">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <h2>Welcome to SchedulePro</h2>
+                    <p>Manage your schedules and never miss an important event.</p>
+                </div>
+
+                <!-- Notifications Panel -->
+                <div class="notifications-panel">
+                    <div class="panel-header">
+                        <h3>🔔 Notifications</h3>
+                    </div>
+                    <div class="notifications-content" id="notificationsContent">
+                        <div class="no-notifications">
+                            <span class="bell-large">🔔</span>
+                            <p>No notifications at the moment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar and Schedule Creator Grid -->
+                <div class="grid-container">
+                    <!-- Calendar Box -->
+                    <div class="calendar-box">
+                        <div class="box-header calendar-header">
+                            <h3>📅 Calendar View</h3>
+                        </div>
+                        <div class="calendar-container" id="calendarContainer">
+                            <div class="calendar-mini" id="calendarMini">
+                                <!-- Calendar will be generated here -->
+                            </div>
+                            <div class="expand-hint">Click to expand calendar view</div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Creator Box -->
+                    <div class="schedule-box">
+                        <div class="box-header schedule-header">
+                            <h3>➕ Create Schedule</h3>
+                        </div>
+                        <div class="schedule-form-container">
+                            <form class="schedule-form" id="scheduleForm">
+                                <div class="form-group">
+                                    <label for="scheduleTitle">Schedule Title *</label>
+                                    <input type="text" id="scheduleTitle" placeholder="Enter schedule title" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="scheduleDescription">Description</label>
+                                    <textarea id="scheduleDescription" placeholder="Optional description" rows="2"></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="scheduleDate">📅 Date *</label>
+                                    <input type="date" id="scheduleDate" required>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="startTime">🕐 Start Time *</label>
+                                        <input type="time" id="startTime" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="endTime">🕐 End Time *</label>
+                                        <input type="time" id="endTime" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="category">🏷️ Category</label>
+                                        <select id="category">
+                                            <option value="work">Work</option>
+                                            <option value="personal" selected>Personal</option>
+                                            <option value="health">Health</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="priority">⚠️ Priority</label>
+                                        <select id="priority">
+                                            <option value="low">Low</option>
+                                            <option value="medium" selected>Medium</option>
+                                            <option value="high">High</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Reminders (minutes before)</label>
+                                    <div class="reminder-options">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" value="5" checked> 5m
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" value="10"> 10m
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" value="15" checked> 15m
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" value="30"> 30m
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" value="60"> 60m
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="create-btn">Create Schedule</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Schedules -->
+                <div class="todays-schedules">
+                    <div class="panel-header">
+                        <h3>🕐 Today's Schedules</h3>
+                    </div>
+                    <div class="schedules-list" id="todaysSchedules">
+                        <p class="no-schedules">No schedules for today</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div class="view" id="calendarView">
+                <div class="full-calendar-container">
+                    <div class="box-header calendar-header">
+                        <h3>📅 Full Calendar View</h3>
+                    </div>
+                    <div class="full-calendar" id="fullCalendar">
+                        <!-- Full calendar will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div class="modal" id="calendarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📅 Calendar</h3>
+                <button class="close-btn" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="calendar-full" id="modalCalendar">
+                    <!-- Calendar content will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
